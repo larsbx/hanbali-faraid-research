@@ -12,9 +12,29 @@ Once a reviewed policy selects a nonzero list of nonnegative integral share weig
 - Intake targets: *al-Burhāniyya* and *al-ʿAdhb al-Fāʾiḍ* (edition, passage, source hashes and reading review pending); also reconcile exact primary textual fixed-share evidence before admitting any doctrinal rule.
 - The code currently uses synthetic weights, not source-attested inheritance examples.
 
-## Open proof obligations
+## FAR-01 conditional preview
 
-1. Define the net distributable estate separately from gross assets, liabilities, administration and bequests; specify unresolved asset titles.
+The proposed exact-only preview subtracts three aggregate deductions from signed
+gross assets before checking strict positivity. Unresolved or disputed title or
+deductions are encoded as unknown or blocked. Each proposed payee must have
+a distinct identity, a positive rule identifier and weight, and satisfied clearance.
+A blocked row rejects the entire proposal rather than redistributing its share.
+An inexact denominator never triggers automatic normalization. Numerators are
+natural numbers in input order; divide by the unchanged denominator, without rounding.
+
+The kernel selection, coverage and guard values are **assumptions**. A nonzero ID
+is not a verified source or rule. The synthetic selected example deliberately
+has no supporting records. No real estate, source admission, rule priority,
+residuary selection or rounding policy is implemented. Competing proposals
+must be supplied as a conflict; detecting competition is still open.
+
+Run `python3 estate_controls.py` after the build, then
+`lake env lean -DwarningAsError=true EstateControls.lean`. The independent
+Fraction oracle generates 120 finite comparisons, not proof receipts.
+
+## Remaining proof and source obligations
+
+1. Bind aggregate deductions and title guards to itemized evidence; establish admissibility and priority.
 2. Enumerate a finite heir relation/carrier with evidence and define eligibility and blocking (ḥajb) as source-pinned rules, including share reduction versus exclusion.
 3. Formalize the fixed-share table and partition hypotheses; prove disjointness or report conflicts rather than forcing a single case.
 4. Separate over-allocation (ʿawl), under-allocation (including possible radd) and residual taʿṣīb; make eligibility and precedences explicit instead of normalizing all underfilled estates.

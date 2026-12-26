@@ -27,10 +27,17 @@ jobs:
           : > checks.log
           lake env lean -DwarningAsError=true HanbaliFaraid.lean | tee -a checks.log
           python3 check_axioms.py --check-pins checks.log
+      - name: Compare native previews to independent rational arithmetic
+        run: |
+          set -euo pipefail
+          python3 estate_controls.py
+          lake env lean -DwarningAsError=true EstateControls.lean
+          sha256sum EstateControls.lean checks.log HanbaliFaraid.lean
       - name: Retain exact-head proof evidence
         uses: actions/upload-artifact@v4
         with:
           name: scoped-lean-receipts
           path: |
+            EstateControls.lean
             checks.log
             lake-manifest.json

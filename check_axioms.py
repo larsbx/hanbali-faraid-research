@@ -6,6 +6,16 @@ import sys
 from pathlib import Path
 
 EXPECTED = set(["Hanbali.Faraid.normalize_conserves","Hanbali.Faraid.unresolved_not_allocated","Hanbali.Faraid.conflict_not_allocated","Hanbali.Faraid.incomplete_not_allocated","Hanbali.Faraid.zero_is_unallocated"])
+EXPECTED.update({
+    "Hanbali.Faraid.preview_ready",
+    "Hanbali.Faraid.preview_inputs",
+    "Hanbali.Faraid.preview_clearance",
+    "Hanbali.Faraid.scaled_sum",
+    "Hanbali.Faraid.preview_conservation",
+    "Hanbali.Faraid.no_competing_preview",
+    "Hanbali.Faraid.no_unresolved_preview",
+    "Hanbali.Faraid.no_incomplete_preview",
+})
 PINS = {"usul":"6df5be0b5d12bd36a0696a9052fc90b9b08e28e9","hanbaliFormalKernel":"e3ab076964f3ce3f98ce5a7fe93c9cf5b276e09e"}
 ALLOWED = {"propext", "Quot.sound"}
 RECEIPT = re.compile(
