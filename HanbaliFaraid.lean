@@ -153,7 +153,7 @@ theorem preview_conservation {p : Proposal} {r} (h : preview p = some r) :
       · contradiction
   have hr := preview_ready h
   unfold preview at h
-  rw [if_pos hr] at h
+  rw [ite_eq_left hr] at h
   have eq := Option.some.inj h
   clear h
   subst r
